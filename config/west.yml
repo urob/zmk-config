@@ -31,7 +31,7 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: 4de313367288aad5aeaa1243890e40dc813f7008 # main (2026-11-16)
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8 # main (2026-12-28)
       import: app/west.yml
 
     # ZMK modules
@@ -43,7 +43,7 @@ manifest:
       revision: b50d514219c5ad61198f9a8be137c59d0674b11c # main (2026-10-19)
     - name: zmk-helpers
       path: modules/zmk/helpers
-      revision: 7bcba18fc8df27303eb92a435d33ea870cc51f98 # main (2026-10-19)
+      revision: 27cb9354c0076cf101ba0f6a381bfb58a42071c8 # main (2026-12-28)
     - name: zmk-leader-key
       path: modules/zmk/leader-key
       revision: 4745294d5f2bc12bbdf91471dd85bfbdbb35c47d # main (2026-10-19)
