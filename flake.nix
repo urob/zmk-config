@@ -65,6 +65,7 @@
 
           env = {
             PYTHONPATH = "${zephyr.pythonEnv}/${zephyr.pythonEnv.sitePackages}";
+            ZEPHYR_TOOLCHAIN_VARIANT = "zephyr";
           };
 
           shellHook = ''
@@ -74,7 +75,7 @@
           # Expose libatomic to non-Nix binaries, required by the dts-linter
           # pre-commit hook. This is linux-only, in Darwin atomics live in
           # the compiler runtime and LD_LIBRARY_PATH is linux-only anyhow.
-          + (if pkgs.stdenv.isLinux then
+          + (if pkgs.stdenv.hostPlatform.isLinux then
             let libatomic = pkgs.runCommand "libatomic" {} ''
               mkdir -p $out/lib
               cp -d ${pkgs.stdenv.cc.cc.lib}/lib/libatomic.so* $out/lib/
